@@ -1,0 +1,132 @@
+/* Shared surfaces and controls for the workspace. The two palettes use the
+   same semantic roles, so switching themes never changes editor state. */
+.theme-dark {
+    -mm-background: #11151c;
+    -mm-surface: #1a202a;
+    -mm-raised: #232b37;
+    -mm-hover: #303b49;
+    -mm-border: #3b4756;
+    -mm-text: #edf2f7;
+    -mm-muted: #a8b3c2;
+    -mm-accent: #45d394;
+    -mm-accent-hover: #6de2ad;
+    -mm-on-accent: #10291e;
+    -fx-background-color: -mm-background;
+    -fx-font-family: 'Segoe UI';
+    -fx-font-size: 13px;
+    -fx-text-background-color: -mm-text;
+}
+.theme-light {
+    -mm-background: #f4f6f9;
+    -mm-surface: #ffffff;
+    -mm-raised: #eaf0f5;
+    -mm-hover: #dce6ec;
+    -mm-border: #c9d4dd;
+    -mm-text: #202a35;
+    -mm-muted: #556575;
+    -mm-accent: #087c51;
+    -mm-accent-hover: #096941;
+    -mm-on-accent: #ffffff;
+    -fx-background-color: -mm-background;
+    -fx-font-family: 'Segoe UI';
+    -fx-font-size: 13px;
+    -fx-text-background-color: -mm-text;
+}
+.settings-bar, .workspace-sidebar, .status-bar {
+    -fx-background-color: -mm-surface;
+    -fx-border-color: -mm-border;
+}
+.settings-bar { -fx-border-width: 0 0 1 0; }
+.workspace-sidebar { -fx-border-width: 0 1 0 0; }
+.status-bar { -fx-border-width: 1 0 0 0; }
+.label, .check-box, .radio-button { -fx-text-fill: -mm-text; }
+.muted-label { -fx-text-fill: -mm-muted; }
+.button, .toggle-button, .menu-button, .combo-box, .color-picker {
+    -fx-background-color: -mm-raised;
+    -fx-background-radius: 7;
+    -fx-border-color: -mm-border;
+    -fx-border-radius: 7;
+    -fx-padding: 7 12;
+    -fx-text-fill: -mm-text;
+    -fx-cursor: hand;
+}
+.button:hover, .toggle-button:hover, .menu-button:hover, .combo-box:hover, .color-picker:hover {
+    -fx-background-color: -mm-hover;
+}
+.button:focused, .toggle-button:focused, .menu-button:focused, .text-input:focused,
+.combo-box:focused, .color-picker:focused, .entry-tile:focused {
+    -fx-border-color: -mm-accent;
+}
+.button:disabled, .toggle-button:disabled, .menu-button:disabled { -fx-opacity: 0.48; }
+.primary-button {
+    -fx-background-color: -mm-accent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -mm-on-accent;
+    -fx-font-weight: bold;
+}
+.primary-button:hover { -fx-background-color: -mm-accent-hover; }
+.add-button { -fx-font-size: 17px; -fx-padding: 3 13; }
+.settings-button { -fx-font-weight: bold; }
+.brand-button, .brand-button:hover { -fx-border-color: transparent; }
+.toggle-button:selected { -fx-background-color: -mm-accent; -fx-border-color: -mm-accent; -fx-text-fill: -mm-on-accent; }
+.text-input, .spinner, .list-view {
+    -fx-background-color: -mm-surface;
+    -fx-text-fill: -mm-text;
+    -fx-prompt-text-fill: -mm-muted;
+    -fx-border-color: -mm-border;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+}
+.text-input { -fx-padding: 7 9; }
+.text-area .content { -fx-background-color: -mm-surface; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: -mm-background; }
+.entry-grid-scroll, .entry-grid-scroll > .viewport, .entry-grid {
+    -fx-background-color: -mm-surface;
+    -fx-background-radius: 10;
+}
+.entry-grid-scroll { -fx-border-color: -mm-border; -fx-border-radius: 10; }
+.entry-tile {
+    -fx-padding: 12;
+    -fx-background-color: -mm-raised;
+    -fx-background-radius: 9;
+    -fx-border-color: -mm-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+}
+.entry-tile:hover { -fx-background-color: -mm-hover; }
+.entry-tile:selected { -fx-border-color: -mm-accent; -fx-background-color: -mm-hover; }
+.entry-name { -fx-font-weight: bold; -fx-text-alignment: center; }
+.entry-icon { -fx-text-fill: -mm-muted; -fx-font-size: 11px; }
+.entry-list .list-cell { -fx-background-color: -mm-surface; -fx-padding: 7 12; -fx-text-fill: -mm-text; }
+.entry-list .list-cell:filled:hover { -fx-background-color: -mm-hover; }
+.entry-list .list-cell:filled:selected { -fx-background-color: -mm-hover; -fx-border-color: transparent transparent transparent -mm-accent; -fx-border-width: 0 0 0 3; }
+.creation-sidebar, .interaction-card, .texture-preview {
+    -fx-background-color: -mm-surface;
+    -fx-border-color: -mm-border;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.creation-sidebar .scroll-pane, .creation-sidebar .scroll-pane > .viewport { -fx-background-color: transparent; }
+.creation-tile { -fx-padding: 11 12; -fx-font-size: 12px; -fx-line-spacing: 3px; }
+.interaction-card { -fx-padding: 12; }
+.texture-preview { -fx-border-style: dashed; }
+.workspace-tabs > .tab-header-area > .tab-header-background,
+.editor-tabs > .tab-header-area > .tab-header-background { -fx-background-color: -mm-surface; }
+.tab-pane > .tab-header-area { -fx-padding: 7 12 0 12; }
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7 7 0 0;
+    -fx-padding: 8 13;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:hover { -fx-background-color: -mm-hover; }
+.tab-pane > .tab-header-area > .headers-region > .tab:selected { -fx-background-color: -mm-background; }
+.tab .tab-label { -fx-text-fill: -mm-muted; }
+.tab:selected .tab-label { -fx-text-fill: -mm-text; -fx-font-weight: bold; }
+.tab-pane > .tab-content-area { -fx-background-color: -mm-background; }
+.editor-pane, .editor-pane > .content, .editor-pane > .header-panel { -fx-background-color: -mm-background; }
+.editor-pane > .header-panel { -fx-padding: 14 20; }
+.editor-pane > .header-panel .label { -fx-text-fill: -mm-text; -fx-font-size: 16px; -fx-font-weight: bold; }
+.painter-body { -fx-background-color: -mm-background; }
+.painter-toolbar { -fx-padding: 2 0 4 0; }
+.separator .line { -fx-border-color: -mm-border transparent transparent transparent; }
